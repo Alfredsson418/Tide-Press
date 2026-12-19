@@ -95,6 +95,7 @@ public:
         auto& ui = processor.ui;
         const float phase = ui.phase.load(), gain = ui.gain.load(), filterValue = ui.filterValue.load();
         view.setFrame (params, phase, gain, filterValue);
+        view.pushSpectrum (inputLevels);
         spectrum.setFrame (inputLevels, outputLevels, params, filterValue);
 
         // Nothing live moves under the glass, so the blurred backdrop only needs taking again

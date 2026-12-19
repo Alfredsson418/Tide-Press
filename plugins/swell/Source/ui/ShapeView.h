@@ -1,7 +1,8 @@
 // The shapes Swell plays: one cycle, left to right, with the playhead. The lane being edited is
 // drawn with its points over the other one, faint. Volume: the amber fill hanging from the top is
 // how far the volume is turned down (the shape scaled by the depth), down to the dotted depth line
-// (drag it to set the depth). Filter: the accent fill rises with the cutoff.
+// (drag it to set the depth). Filter: the input's spectrum over the cycle lies behind the shape,
+// on the lane's frequency scale, with what the filter takes away dimmed.
 //
 // Drag a point (it snaps to sixteenths of the cycle; Cmd-drag moves freely), drag near a segment to
 // bend it, click elsewhere to add a point, double-click a point to remove it. Option-click resets a
@@ -28,6 +29,10 @@ public:
 
     /** Once per frame: the settings and where the shapes are now. */
     void setFrame (const dsp::EngineParams&, float phase, float gain, float filterValue);
+
+    /** Once per frame, after setFrame: the input's spectrum now (dB at SpectrumAnalyser points),
+        written into the filter lane's spectrogram at the playhead. */
+    void pushSpectrum (const std::vector<float>& inputLevels);
 
     /** The part of the view not covered by glass, in local coordinates. Live drawing stays inside it. */
     void setClearArea (juce::Rectangle<float> area);
@@ -84,6 +89,8 @@ private:
     void paintTabs (juce::Graphics&);
     void paintLane (juce::Graphics&, LaneId, bool active);
     void paintPlayhead (juce::Graphics&);
+    void paintSpectrogram (juce::Graphics&, const juce::Path& line);
+    void writeSpectrogramColumn (int column);
 
     std::array<LaneControls, 2> controls;
     Bound depth;
@@ -93,6 +100,14 @@ private:
     float phase = 0.0f, gain = 1.0f, filterValue = 1.0f;
 
     juce::Rectangle<float> clear, plot;
+
+    // The filter lane's spectrogram: one cycle across, the lane's Low..High range up the side. The
+    // raw spectra are kept so the image can be redrawn when the range changes.
+    static constexpr int kSpectrogramColumns = 256, kSpectrogramRows = 160;
+    std::vector<float> spectra;
+    juce::Image spectrogram;
+    juce::String spectrogramRange;
+    int lastColumn = -1;
     Target hover, dragging;
     float dragStartCurve = 0.0f, dragStartY = 0.0f;
 

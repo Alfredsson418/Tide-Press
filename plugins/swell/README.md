@@ -6,7 +6,7 @@ Volume and filter shapes you draw over a beat to four bars (Audio Unit, AUv2 + A
 
 ## Features
 
-- **Two lanes:** *Volume* and *Filter*, up to eight points each. Drag a point to move it (it snaps to sixteenths; hold Command to move it freely), drag a line to bend it, click to add a point, double-click to remove one, Option-click to reset.
+- **Two lanes:** *Volume* and *Filter*, up to eight points each. Drag a point to move it (it snaps to sixteenths; hold Command to move it freely), drag a line to bend it, click to add a point, double-click to remove one, Option-click to reset. Behind the filter shape, the input's spectrum over the cycle shows what the filter lets through, with what it takes away dimmed.
 - **Rhythm:** one cycle lasts 1/16 to 4 bars; *Offset* moves the shape later in the cycle. While the song plays, the shape follows the song position, so it lands on the beat wherever you start; when it stops, it keeps running at the last tempo.
 - **Filter display:** the input's and the output's spectrum, with the filter's response where its shape is now.
 - **Volume:** *Depth* sets how far the shape turns the level down, from none to silence; drag its dotted line on the display to set it there.
